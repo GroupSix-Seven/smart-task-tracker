@@ -32,8 +32,22 @@
                     <option>Completed</option>
                 </select>
 
-                <button type="submit">+ Add Card</button>
+               <button type="submit" id="submit-button">+ Add Card</button>
+               <button type="button" id="cancel-edit" hidden>Cancel Edit</button>
             </form>
+
+
+            <div class="toolbar">
+                <div id="task-counts"></div>
+
+                <label for="filter">Filter cards:</label>
+                <select id="filter">
+                    <option>All</option>
+                    <option>To Do</option>
+                    <option>In Progress</option>
+                    <option>Completed</option>
+                </select>
+            </div>
 
             <div class="board">
                 <section class="column">
