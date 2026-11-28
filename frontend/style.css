@@ -1,0 +1,135 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #008080;
+    font-family: "Courier New", monospace;
+    color: #222;
+    margin: 0;
+    padding: 40px 20px;
+}
+
+.window {
+    max-width: 1200px;
+    margin: auto;
+    background: #c0c0c0;
+    border: 3px outset #eeeeee;
+    box-shadow: 6px 6px 0 #005555;
+}
+
+.title-bar {
+    background: #000080;
+    color: white;
+    padding: 10px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+}
+
+.workspace {
+    padding: 24px;
+}
+
+h1 {
+    margin-bottom: 5px;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px;
+    margin: 24px 0;
+    border: 2px inset #eeeeee;
+}
+
+input, textarea, select {
+    padding: 10px;
+    border: 2px inset #eeeeee;
+    background: white;
+    font-family: inherit;
+    min-width: 0;
+}
+
+button {
+    padding: 8px 14px;
+    background: #c0c0c0;
+    border: 3px outset #eeeeee;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button:active {
+    border-style: inset;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.column {
+    background: #a9a9a9;
+    border: 2px inset #eeeeee;
+    padding: 15px;
+    min-height: 400px;
+    min-width: 0;
+}
+
+.column h2 {
+    font-size: 17px;
+    text-transform: uppercase;
+    border-bottom: 2px solid #777;
+    padding-bottom: 10px;
+}
+
+.task-card {
+    background-color: #fff4c4;
+    background-image: repeating-linear-gradient(
+        transparent,
+        transparent 27px,
+        #a7b8cb 28px
+    );
+    border-top: 3px solid #c96b6b;
+    padding: 15px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 0 #777;
+    line-height: 28px;
+    overflow-wrap: anywhere;
+}
+
+.task-card h3 {
+    margin: 0;
+}
+
+.task-card p {
+    margin: 0;
+}
+
+#progress .task-card {
+    background-color: #f4dce6;
+}
+
+#completed .task-card {
+    background-color: #dcebcf;
+}
+
+.task-card button {
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+footer {
+    border-top: 2px inset #eeeeee;
+    padding: 10px;
+    font-size: 12px;
+}
+
+@media (max-width: 800px) {
+    .board {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Task Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+    <main class="window">
+        <header class="title-bar">
+            <span>▣ Smart Task Tracker</span>
+            <span>_ □</span>
+        </header>
+
+        <div class="workspace">
+            <h1>My Index Cards</h1>
+            <p>Your personal and team task organizer.</p>
+
+            <form id="task-form">
+                <input id="title" placeholder="Task title" required>
+                <textarea id="description" placeholder="Description"></textarea>
+                <input id="assigned" placeholder="Assigned user" required>
+                <input id="due-date" type="date" required>
+
+                <select id="status">
+                    <option>To Do</option>
+                    <option>In Progress</option>
+                    <option>Completed</option>
+                </select>
+
+                <button type="submit">+ Add Card</button>
+            </form>
+
+            <div class="board">
+                <section class="column">
+                    <h2>To Do</h2>
+                    <div id="todo"></div>
+                </section>
+
+                <section class="column">
+                    <h2>In Progress</h2>
+                    <div id="progress"></div>
+                </section>
+
+                <section class="column">
+                    <h2>Completed</h2>
+                    <div id="completed"></div>
+                </section>
+            </div>
+        </div>
+
+        <footer>Smart Task Tracker v1.0 | Local Workspace</footer>
+    </main>
+
+</body>
+</html>
