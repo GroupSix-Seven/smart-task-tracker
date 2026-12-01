@@ -5,6 +5,12 @@ let tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
 
 let editingId = null;
 
+let pendingDeleteId = null;
+
+const deleteDialog = document.getElementById("delete-dialog");
+const confirmDelete = document.getElementById("confirm-delete");
+const cancelDelete = document.getElementById("cancel-delete");
+const closeDialog = document.getElementById("close-dialog");
 const form = document.getElementById("task-form");
 const filter = document.getElementById("filter");
 const submitButton = document.getElementById("submit-button");
@@ -142,16 +148,12 @@ function renderTasks() {
         deleteButton.textContent = "Delete";
 
         deleteButton.onclick = () => {
-            if (confirm("Delete this index card?")) {
-                tasks = tasks.filter(t => t.id !== task.id);
+            pendingDeleteId = task.id;
 
-                if (editingId === task.id) {
-                    resetForm();
-                }
+            document.getElementById("delete-message").textContent =
+                `Are you sure you want to permanently delete "${task.title}"?`;
 
-                saveTasks();
-                renderTasks();
-            }
+            deleteDialog.showModal();
         };
 
         // Timestamped task history.
@@ -254,6 +256,38 @@ filter.addEventListener("change", renderTasks);
 
 // Cancel an edit
 cancelButton.addEventListener("click", resetForm);
+
+// Confirm task deletion.
+confirmDelete.addEventListener("click", () => {
+    if (pendingDeleteId === null) {
+        return;
+    }
+
+    tasks = tasks.filter(t => t.id !== pendingDeleteId);
+
+    if (editingId === pendingDeleteId) {
+        resetForm();
+    }
+
+    saveTasks();
+    deleteDialog.close();
+    renderTasks();
+});
+
+// Cancel task deletion.
+cancelDelete.addEventListener("click", () => {
+    deleteDialog.close();
+});
+
+// Close the dialog using the X button.
+closeDialog.addEventListener("click", () => {
+    deleteDialog.close();
+});
+
+// Clear pending deletion whenever the dialog closes.
+deleteDialog.addEventListener("close", () => {
+    pendingDeleteId = null;
+});
 
 // Initial page render
 renderTasks();

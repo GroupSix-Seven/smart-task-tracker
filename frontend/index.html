@@ -70,5 +70,44 @@
         <footer>Smart Task Tracker v1.0 | Local Workspace</footer>
     </main>
 
+    <dialog id="delete-dialog" aria-labelledby="dialog-title"
+        aria-describedby="delete-message">
+
+    <div class="title-bar">
+        <span id="dialog-title">▣ Smart Task Assistant</span>
+        <button type="button" id="close-dialog"
+                aria-label="Close">×</button>
+    </div>
+
+    <div class="clippy-content">
+
+        <img src="Clippy.webp"
+             alt="Clippy"
+             class="clippy-image">
+
+        <div class="clippy-message">
+            <strong>
+                It looks like you're trying to delete an index card!
+            </strong>
+
+            <p id="delete-message">
+                Are you sure you want to permanently delete this task?
+            </p>
+        </div>
+
+    </div>
+
+    <div class="dialog-actions">
+        <button type="button" id="confirm-delete">
+            Yes, delete
+        </button>
+
+        <button type="button" id="cancel-delete" autofocus>
+            Cancel
+        </button>
+    </div>
+
+    </dialog>
+
 </body>
 </html>
