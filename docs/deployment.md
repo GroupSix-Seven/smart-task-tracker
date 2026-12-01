@@ -18,9 +18,11 @@ The custom domain is `tasks.kevinwaynekelly.com`. Wrangler configures its DNS an
 
 After deployment, open `https://tasks.kevinwaynekelly.com` for the website and `https://tasks.kevinwaynekelly.com/api/health` for the backend health check. Unknown `/api/` routes return a JSON 404.
 
-## Current functionality
+## Connect the board to MongoDB
 
-This sets up hosting and the backend entry point. The frontend still saves tasks in browser local storage. MongoDB Atlas integration and task API endpoints have not been implemented. No database credentials are required for this initial deployment.
+Set `MONGODB_URI` and `JWT_SECRET` as Worker secrets in the production environment. Use the Atlas connection string for the project's database user and a randomly generated signing secret. The Worker uses the `tracker` database by default. Set `DB_NAME` if the project uses a different database. Keep the secret values out of Git and the frontend.
+
+The board uses the same domain for sign-in and task requests. To verify a deployment, sign in, add a card and open the board in a second browser session with the same account. Move the card in the second session and reload the first one. A successful `/api/health` response only confirms that the Worker is running.
 
 ## Local development
 

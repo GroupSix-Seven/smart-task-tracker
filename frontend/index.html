@@ -20,54 +20,81 @@
             <h1>My Index Cards</h1>
             <p>Your personal and team task organizer.</p>
 
-            <form id="task-form">
-                <input id="title" placeholder="Task title" required>
-                <textarea id="description" placeholder="Description"></textarea>
-                <input id="assigned" placeholder="Assigned user" required>
-                <input id="due-date" type="date" required>
-
-                <select id="status">
-                    <option>To Do</option>
-                    <option>In Progress</option>
-                    <option>Completed</option>
-                </select>
-
-               <button type="submit" id="submit-button">+ Add Card</button>
-               <button type="button" id="cancel-edit" hidden>Cancel Edit</button>
-            </form>
-
-
-            <div class="toolbar">
-                <div id="task-counts"></div>
-
-                <label for="filter">Filter cards:</label>
-                <select id="filter">
-                    <option>All</option>
-                    <option>To Do</option>
-                    <option>In Progress</option>
-                    <option>Completed</option>
-                </select>
-            </div>
-
-            <div class="board">
-                <section class="column">
-                    <h2>To Do</h2>
-                    <div id="todo"></div>
-                </section>
-
-                <section class="column">
-                    <h2>In Progress</h2>
-                    <div id="progress"></div>
-                </section>
-
-                <section class="column">
-                    <h2>Completed</h2>
-                    <div id="completed"></div>
-                </section>
-            </div>
+            <p id="notice" role="status" aria-live="polite"></p>
+            <details id="legacy" hidden>
+                <summary>Cards saved in this browser</summary>
+                <p>Download the original cards and their history, or copy a card into your account.</p>
+                <a id="legacy-backup" download="local-task-cards.json">Download original cards</a>
+                <div id="legacy-copy-controls" hidden>
+                    <select id="legacy-card" aria-label="Local card"></select>
+                    <button id="legacy-copy" type="button">Copy to card form</button>
+                </div>
+            </details>
+            <section id="auth-panel" aria-label="Account">
+                <fieldset id="account-controls">
+                    <form id="auth-form">
+                        <input id="auth-name" placeholder="Name" aria-label="Name" autocomplete="name" maxlength="50" hidden>
+                        <input id="auth-email" type="email" placeholder="Email" aria-label="Email" autocomplete="username" maxlength="254" required>
+                        <input id="auth-password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" maxlength="128" required>
+                        <button type="submit" id="auth-submit">Sign in</button>
+                        <button type="button" id="auth-switch">Create an account</button>
+                    </form>
+                </fieldset>
+            </section>
+            <section id="board-panel" aria-label="Task board" hidden>
+                <fieldset id="workspace-controls">
+                    <div class="account-bar">
+                        <span id="signed-in-as"></span>
+                        <button type="button" id="refresh">Refresh board</button>
+                        <button type="button" id="sign-out">Sign out</button>
+                    </div>
+                    <fieldset id="task-editor" disabled>
+                        <form id="task-form">
+                            <input id="title" placeholder="Task title" aria-label="Task title" maxlength="100" required>
+                            <textarea id="description" placeholder="Description" aria-label="Description" maxlength="1000"></textarea>
+                            <label>Workspace <select id="team"><option value="">Personal</option></select></label>
+                            <label>Assigned to <select id="assigned" required></select></label>
+                            <label>Due date <input id="due-date" type="date"></label>
+                            <label>Status
+                                <select id="status">
+                                    <option value="todo">To Do</option>
+                                    <option value="in_progress">In Progress</option>
+                                    <option value="done">Completed</option>
+                                </select>
+                            </label>
+                            <button type="submit" id="submit-button">+ Add Card</button>
+                            <button type="button" id="cancel-edit" hidden>Cancel Edit</button>
+                        </form>
+                    </fieldset>
+                    <div class="toolbar">
+                        <div id="task-counts"></div>
+                        <label for="filter">Filter cards:</label>
+                        <select id="filter">
+                            <option>All</option>
+                            <option value="todo">To Do</option>
+                            <option value="in_progress">In Progress</option>
+                            <option value="done">Completed</option>
+                        </select>
+                    </div>
+                    <div class="board">
+                        <section class="column">
+                            <h2>To Do</h2>
+                            <div id="todo"></div>
+                        </section>
+                        <section class="column">
+                            <h2>In Progress</h2>
+                            <div id="progress"></div>
+                        </section>
+                        <section class="column">
+                            <h2>Completed</h2>
+                            <div id="completed"></div>
+                        </section>
+                    </div>
+                </fieldset>
+            </section>
         </div>
 
-        <footer>Smart Task Tracker v1.0 | Local Workspace</footer>
+        <footer>Smart Task Tracker</footer>
     </main>
 
     <dialog id="delete-dialog" aria-labelledby="dialog-title"
@@ -97,7 +124,7 @@
 
     </div>
 
-    <div class="dialog-actions">
+    <fieldset id="dialog-controls" class="dialog-actions">
         <button type="button" id="confirm-delete">
             Yes, delete
         </button>
@@ -105,7 +132,7 @@
         <button type="button" id="cancel-delete" autofocus>
             Cancel
         </button>
-    </div>
+    </fieldset>
 
     </dialog>
 
